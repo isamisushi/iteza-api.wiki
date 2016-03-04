@@ -28,34 +28,38 @@
 （本当はトークンとかでやるべきなんだろうけど、開発上面倒なのでここではあんまりこだわらないことにしたい）
 
 ### 1.i ログイン
-URL: GET /api/login?userid=xxx
-IN: 銀行ユーザーID(OPTION)
-OUT: 銀行ユーザーID
-ERR: 
+
+* URL: GET /api/login?userid=xxx
+* IN: 銀行ユーザーID(OPTION)
+* OUT: 銀行ユーザーID
+* ERR: 
 
 銀行のOAuth APIを使ってログインを行う。OAuth成功時のアクセストークンを取得し、セッションに保存。
 OAuth時にid/passを入力するので、INは無しでもOK。ただ、アプリを立ち上げる度に毎回ログインするの面倒なので、ログインに成功した銀行ユーザーIDをアプリ側で記憶しておき、次回立ち上げ時にはそれをINとして渡すことでログインを省略できるものとする。
 （サーバ内部でセッション情報の有無をチェックする）
 
 ### 2.i 初期登録
-URL: POST /api/check/register
-IN: 銀行ユーザーID, Emailアドレス
-OUT: なし（成功）
-ERR:
+
+* URL: POST /api/check/register
+* IN: 銀行ユーザーID, Emailアドレス
+* OUT: なし（成功）
+* ERR:
 
 ユーザーが初めて利用する際には、メールアドレスを登録して小切手口座を解説する（小切手残高を初期化する）
 後でクーポンを利用することを考えると、ここでメールアドレスを登録しておく。
 *ストレッチゴール* メールアドレスの妥当性検証のフローを入れる。
 
 ### 3.i 小切手残高確認
-URL: GET /api/check/{:userid}
-IN: 銀行ユーザーID
-OUT: 小切手の残高
-ERR:
+
+* URL: GET /api/check/{:userid}
+* IN: 銀行ユーザーID
+* OUT: 小切手の残高
+* ERR:
 
 ユーザーの現在の小切手残高を返す
 
 ### 5.i 小切手発行
-URL: POST /api/check/{:userid}/issue
-IN: 利用額
-OUT: 利用後の小切手残高,発行した小切手ID
+
+* URL: POST /api/check/{:userid}/issue
+* IN: 利用額
+* OUT: 利用後の小切手残高,発行した小切手ID
