@@ -16,7 +16,7 @@ Graph do
   add :appBalance => :apiCheck
   add :appInit => :apiInfo, :apiInfo => :appInit
   add :appInit => :apiInit
-  add :appIssue => :apiIssue
+  add :appIssue => [:apiIssue, :apiQRcode]
 
   #API -> Bankコール
   add :apiInfo => %i(bankUsers bankAccounts bankTransactions)
@@ -40,6 +40,7 @@ Graph do
     node :apiInfo,   label:"ユーザー情報取得"
     node :apiInit,   label:"初期登録"
     node :apiIssue,  label:"小切手発行"
+    node :apiQRcode, label:"QRコード生成"
 
     rank :same, :apiCheck, :apiInit, :apiIssue, :apiInfo
   end
