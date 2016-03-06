@@ -14,11 +14,12 @@ Graph do
   #APP -> APIコール
   add :appLogin => :bankAuth
   add :appBalance => :apiCheck
+  add :appInit => :apiInfo, :apiInfo => :appInit
   add :appInit => :apiInit
   add :appIssue => :apiIssue
 
   #API -> Bankコール
-  add :apiInit => %i(bankUsers bankAccounts bankTransactions)
+  add :apiInfo => %i(bankUsers bankAccounts bankTransactions)
 
 
   # アプリ側画面
@@ -36,10 +37,11 @@ Graph do
     nodes shape:"rectangle"
 
     node :apiCheck,  label:"小切手口座情報取得"
+    node :apiInfo,   label:"ユーザー情報取得"
     node :apiInit,   label:"初期登録"
     node :apiIssue,  label:"小切手発行"
 
-    rank :same, :apiCheck, :apiInit, :apiIssue
+    rank :same, :apiCheck, :apiInit, :apiIssue, :apiInfo
   end
 
   # 銀行api
